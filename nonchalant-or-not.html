@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nonchalant Or Not</title>
+  <meta name="description" content="A cute, playful just-for-fun quiz to see if your boyfriend is nonchalant or not." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --radius-sm: 0.5rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --radius-xl: 2rem;
+      --radius-full: 999px;
+      --font-display: 'Fredoka', cursive;
+      --font-body: 'Quicksand', sans-serif;
+      --color-bg: #fff7fc;
+      --color-surface: #ffffff;
+      --color-surface-2: #fff0fa;
+      --color-surface-offset: #ffe0f4;
+      --color-border: #f4b8df;
+      --color-divider: #f2cde5;
+      --color-text: #5c2751;
+      --color-text-muted: #8c5f83;
+      --color-text-faint: #b88ab1;
+      --color-primary: #ff62b0;
+      --color-primary-hover: #f1499e;
+      --color-secondary: #9d7bff;
+      --color-accent: #7ee7ff;
+      --color-yellow: #ffe27a;
+      --color-success: #7dcf8d;
+      --color-shadow: rgba(204, 103, 171, 0.18);
+      --shadow-sm: 0 6px 16px rgba(204, 103, 171, 0.10);
+      --shadow-md: 0 16px 40px rgba(204, 103, 171, 0.16);
+      --shadow-lg: 0 24px 60px rgba(204, 103, 171, 0.22);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 196, 231, 0.75), transparent 24%),
+        radial-gradient(circle at top right, rgba(157, 123, 255, 0.20), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(126, 231, 255, 0.24), transparent 20%),
+        linear-gradient(180deg, #fff8fd 0%, #fff2fa 40%, #fff9fd 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, canvas { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .floating-stickers,
+    .floating-stickers::before,
+    .floating-stickers::after {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-stickers {
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 226, 122, 0.55) 0 1.2rem, transparent 1.24rem),
+        radial-gradient(circle at 88% 16%, rgba(126, 231, 255, 0.55) 0 1rem, transparent 1.04rem),
+        radial-gradient(circle at 10% 70%, rgba(157, 123, 255, 0.16) 0 1.8rem, transparent 1.84rem),
+        radial-gradient(circle at 90% 72%, rgba(255, 98, 176, 0.20) 0 1.8rem, transparent 1.86rem);
+      opacity: 0.9;
+    }
+
+    .floating-stickers::before {
+      content: '✿ ୨ৎ ★ ♡';
+      top: 3rem;
+      left: 1rem;
+      font-size: 1.2rem;
+      color: rgba(255, 98, 176, 0.4);
+      letter-spacing: 1rem;
+      width: 100%;
+    }
+
+    .floating-stickers::after {
+      content: '♡ ☆ ꒰ྀི◞‸◟꒱ྀི ✦';
+      bottom: 2rem;
+      right: 1rem;
+      font-size: 1.2rem;
+      color: rgba(157, 123, 255, 0.35);
+      letter-spacing: 0.75rem;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(calc(100% - 1.5rem), var(--content));
+      margin: 0 auto;
+      padding: var(--space-6) 0 var(--space-16);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--color-text);
+      color: white;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 100;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,240,250,0.95));
+      border: 2px solid rgba(244, 184, 223, 0.8);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-lg);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+    .hero::before {
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 98, 176, 0.18);
+      top: -70px;
+      right: -60px;
+    }
+
+    .hero::after {
+      width: 170px;
+      height: 170px;
+      background: rgba(126, 231, 255, 0.28);
+      bottom: -50px;
+      left: -40px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-6);
+    }
+
+    .logo-pill,
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      border-radius: var(--radius-full);
+      padding: 0.55rem 0.95rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(244, 184, 223, 0.9);
+      box-shadow: var(--shadow-sm);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .theme-button {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      color: var(--color-text);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.12;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      max-width: 10ch;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero p {
+      max-width: 60ch;
+      color: var(--color-text-muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .sticker-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      align-self: stretch;
+    }
+
+    .sticker {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,241,251,0.9));
+      border: 1px dashed rgba(255, 98, 176, 0.5);
+      border-radius: 1.4rem;
+      padding: var(--space-4);
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transform: rotate(var(--angle, -2deg));
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .sticker:nth-child(2) { --angle: 3deg; }
+    .sticker:nth-child(3) { --angle: -4deg; }
+    .sticker:nth-child(4) { --angle: 2deg; }
+    .sticker big { font-size: 1.5rem; }
+    .sticker span { display: block; font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: var(--radius-full);
+      padding: 0.9rem 1.2rem;
+      font-weight: 700;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), #ff8bc8);
+      color: white;
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.65);
+      color: var(--color-text);
+      border: 1px dashed var(--color-border);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+
+    .card {
+      grid-column: span 12;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(244, 184, 223, 0.9);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: clamp(1rem, 2vw, 1.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: auto -30px -45px auto;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(255, 226, 122, 0.35), transparent 62%);
+      pointer-events: none;
+    }
+
+    .card h2 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+    }
+
+    .small-note {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .two-up { display: grid; gap: var(--space-4); }
+
+    .intro-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .mini-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255, 246, 252, 0.92));
+      border: 1px solid rgba(244, 184, 223, 0.8);
+      border-radius: 1.35rem;
+      padding: var(--space-4);
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-base);
+    }
+
+    .quiz-shell {
+      display: none;
+      margin-top: var(--space-5);
+    }
+
+    .quiz-shell.active { display: block; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid var(--color-border);
+      padding: 0.95rem 1rem;
+      background: rgba(255,255,255,0.94);
+      color: var(--color-text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    .textarea { min-height: 120px; resize: vertical; }
+
+    .meter {
+      margin: var(--space-5) 0 var(--space-4);
+      background: rgba(255,255,255,0.7);
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      padding: 0.35rem;
+    }
+
+    .meter-bar {
+      height: 16px;
+      width: 0;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, #ff77bd, #9d7bff, #7ee7ff);
+      transition: width 300ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.8), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(130%); }
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .question-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,245,252,0.96));
+      border: 1px solid rgba(244, 184, 223, 0.9);
+      border-radius: 1.8rem;
+      padding: clamp(1rem, 3vw, 1.8rem);
+      min-height: 350px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 226, 122, 0.35);
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+      font-size: var(--text-sm);
+    }
+
+    .question-title {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin-bottom: var(--space-3);
+    }
+
+    .question-caption {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-5);
+      font-size: var(--text-sm);
+    }
+
+    .answers {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .answer {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1rem 1rem 1.1rem;
+      border-radius: 1.3rem;
+      border: 1.5px solid rgba(244, 184, 223, 0.9);
+      background: rgba(255,255,255,0.9);
+      color: var(--color-text);
+      position: relative;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .answer:hover { transform: translateY(-2px); }
+    .answer .bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 226, 122, 0.35);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .answer.selected {
+      background: linear-gradient(135deg, rgba(255, 98, 176, 0.20), rgba(157, 123, 255, 0.18), rgba(126, 231, 255, 0.18));
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(255, 98, 176, 0.12), var(--shadow-md);
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .answer.selected .bubble {
+      background: linear-gradient(135deg, var(--color-primary), #ff8bc8);
+      color: white;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: var(--space-5);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,241,251,0.96));
+      border-radius: 1.8rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid rgba(244, 184, 223, 0.9);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .result-panel.active { display: block; }
+
+    .result-panel::before {
+      content: '✿ ♡ ★ ✦ ୨ৎ';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: rgba(255, 98, 176, 0.28);
+      letter-spacing: 0.3rem;
+      font-size: 1.1rem;
+    }
+
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.55rem 0.95rem;
+      background: rgba(126, 231, 255, 0.25);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+
+    .result-headline {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: var(--space-3);
+    }
+
+    .result-copy { color: var(--color-text-muted); max-width: 58ch; }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin: var(--space-5) 0;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--color-border);
+      border-radius: 1.2rem;
+      padding: var(--space-4);
+      text-align: center;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .meme-strip {
+      margin-top: var(--space-5);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .meme {
+      border-radius: 1.2rem;
+      padding: var(--space-4);
+      text-align: center;
+      font-weight: 700;
+      border: 1px dashed rgba(244, 184, 223, 0.95);
+      background: rgba(255,255,255,0.78);
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+    }
+
+    .download-panel {
+      margin-top: var(--space-6);
+      padding: var(--space-5);
+      border-radius: 1.5rem;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(244, 184, 223, 0.85);
+    }
+
+    .download-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .download-card {
+      border-radius: 1.3rem;
+      padding: var(--space-4);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,245,252,0.92));
+      border: 1px solid var(--color-border);
+    }
+
+    .download-card canvas {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid rgba(244, 184, 223, 0.6);
+      background: white;
+      box-shadow: var(--shadow-sm);
+      margin: var(--space-3) 0;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+
+    .mail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 700;
+      color: var(--color-primary-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: var(--space-8);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      padding-bottom: var(--space-6);
+    }
+
+    .fade-in {
+      animation: fadeUp 280ms ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .support-grid,
+      .download-options,
+      .intro-boxes,
+      .field-grid,
+      .result-stats,
+      .meme-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .sticker-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(calc(100% - 1rem), var(--content)); }
+      .hero-top { align-items: center; }
+      .quiz-actions { flex-direction: column; }
+      .quiz-actions .btn { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .sticker-board { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="floating-stickers" aria-hidden="true"></div>
+
+  <main class="page" id="main-content">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="logo-pill">♡ Nonchalant Or Not ✦</div>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">☀️</button>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="mini-pill">for fun only • girlfriend investigation unit</div>
+          <h1>Is he chill... or just suspiciously calm?</h1>
+          <p>
+            A dramatic little pink quiz for girlfriends, besties, and chaos researchers to figure out whether their boyfriend is actually nonchalant or secretly soft inside. It is playful, silly, and absolutely not licensed relationship science.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quiz-card">Start the quiz ♡</a>
+            <a class="btn btn-secondary" href="#support-card">Cute extras ✿</a>
+          </div>
+        </div>
+
+        <div class="sticker-board" aria-hidden="true">
+          <div class="sticker"><div><big>💌</big><span>left on seen? noted.</span></div></div>
+          <div class="sticker"><div><big>🧃</big><span>girl... be honest.</span></div></div>
+          <div class="sticker"><div><big>📟</big><span>90s drama level: high</span></div></div>
+          <div class="sticker"><div><big>🎀</big><span>cute but investigative</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-grid">
+      <section class="card" style="grid-column: span 12;" aria-labelledby="about-title">
+        <h2 id="about-title">Before you start</h2>
+        <p>This quiz is for laughs, cute screenshots, and harmless fun. Please do not use it as serious relationship advice, legal evidence, emotional warfare, or a reason to start a 2 a.m. argument.</p>
+        <div class="intro-boxes">
+          <article class="mini-card">
+            <strong>Disclaimer ✦</strong>
+            <p class="small-note">Results are playful and exaggerated on purpose. Real relationships need communication, not just pastel diagnostics.</p>
+          </article>
+          <article class="mini-card">
+            <strong>What gets collected ♡</strong>
+            <p class="small-note">Name or nickname and age stay only in your browser while you use the page. Nothing is being stored online in this version.</p>
+          </article>
+          <article class="mini-card">
+            <strong>Feedback 💌</strong>
+            <p class="small-note">Have feedback or ideas? Please email to <a class="mail-link" href="mailto:adlnmisha@gmail.com?subject=Nonchalant%20Or%20Not%20Feedback">adlnmisha@gmail.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="quiz-card" style="grid-column: span 12;" aria-labelledby="quiz-title">
+        <div style="position:sticky; top:0; z-index:8; background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,245,252,0.9)); padding-bottom:.5rem; margin-bottom:.25rem;">
+          <h2 id="quiz-title">Take the quiz</h2>
+          <p class="small-note">Fill in your cute details first, then answer honestly. When you tap an answer, it will turn color so you can clearly see what you picked.</p>
+        </div>
+
+        <form id="starter-form" novalidate>
+          <div class="field-grid">
+            <div>
+              <label for="userName">Your name or nickname</label>
+              <input class="input" id="userName" name="userName" maxlength="30" placeholder="ex: Shasha" />
+            </div>
+            <div>
+              <label for="userAge">Your age</label>
+              <input class="input" id="userAge" name="userAge" type="number" min="12" max="99" placeholder="ex: 22" />
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-top: 1.25rem;">
+            <button class="btn btn-primary" type="submit">Begin investigation ✿</button>
+            <button class="btn btn-ghost" type="button" id="randomizeName">Give me a silly nickname</button>
+          </div>
+        </form>
+
+        <div class="quiz-shell" id="quizShell" aria-live="polite"></div>
+        <div class="result-panel" id="resultPanel" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="support-card" style="grid-column: span 12;" aria-labelledby="extras-title">
+        <h2 id="extras-title">Cute extras</h2>
+        <div class="support-grid">
+          <article class="mini-card">
+            <strong>Feedback or ideas ♡</strong>
+            <p class="small-note">Have feedback or ideas? Please email to <a class="mail-link" href="mailto:adlnmisha@gmail.com?subject=Nonchalant%20Or%20Not%20Ideas">adlnmisha@gmail.com</a></p>
+            <p class="small-note" style="margin-top: .75rem;">You can share bugs, funny result suggestions, or extra question ideas.</p>
+          </article>
+          <article class="mini-card">
+            <strong>Support this page ☕</strong>
+            <p class="small-note">Buy Me a Coffee placeholder for now. Replace this button later with your real support link after your setup is finished.</p>
+            <div class="hero-actions" style="margin-top: 1rem;">
+              <a class="btn btn-secondary" href="#" aria-label="Placeholder support link">Placeholder coffee button ✦</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Made as a fun personal web project for GitHub Pages • pastel drama only • for entertainment purposes.
+    </footer>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: 'You send “i miss youuu :(” and he replies…',
+        caption: 'be so serious right now.',
+        answers: [
+          { label: '“miss u too baby” with extra emojis', score: 0 },
+          { label: '“same” and disappears for 2 hours', score: 2 },
+          { label: 'likes the message and sends a reel later', score: 3 },
+          { label: '“what happened” because he is trying, bless him', score: 1 }
+        ]
+      },
+      {
+        text: 'You post a cute selfie. He…',
+        caption: 'public affection audit in progress.',
+        answers: [
+          { label: 'comments immediately like your personal hype man', score: 0 },
+          { label: 'sends “nice” in DM like a mysterious uncle', score: 2 },
+          { label: 'says nothing but watches all your stories', score: 3 },
+          { label: 'reacts with hearts and says you look pretty', score: 1 }
+        ]
+      },
+      {
+        text: 'You tell him you had a bad day. He…',
+        caption: 'emotion loading screen.',
+        answers: [
+          { label: 'asks what happened and stays to listen', score: 0 },
+          { label: 'says “damn” and sends a cat meme', score: 2 },
+          { label: 'says “you’ll be okay” and logs off', score: 3 },
+          { label: 'offers food and awkward support, but he tries', score: 1 }
+        ]
+      },
+      {
+        text: 'During an argument, his vibe is…',
+        caption: 'dramatic pause incoming.',
+        answers: [
+          { label: 'he communicates, apologizes, and talks it through', score: 0 },
+          { label: 'he goes weirdly calm and says “it’s fine” when it is not fine', score: 2 },
+          { label: 'he vanishes to “cool down” with no timeline', score: 3 },
+          { label: 'he gets awkward, then comes back sweeter later', score: 1 }
+        ]
+      },
+      {
+        text: 'You ask for a couple photo. He…',
+        caption: 'camera test for emotional availability.',
+        answers: [
+          { label: 'poses with you happily like it is prom night', score: 0 },
+          { label: 'acts shy but still does it', score: 1 },
+          { label: 'says “later” for the 8th time this month', score: 2 },
+          { label: 'suddenly becomes a fugitive of the state', score: 3 }
+        ]
+      },
+      {
+        text: 'When you send him a long paragraph…',
+        caption: 'please be literate, king.',
+        answers: [
+          { label: 'he replies to each point like a civilized person', score: 0 },
+          { label: 'he answers one line from the middle only', score: 2 },
+          { label: 'he says “I ain’t reading all that” as a joke… maybe', score: 3 },
+          { label: 'he calls instead because typing is not his ministry', score: 1 }
+        ]
+      },
+      {
+        text: 'You are standing next to him in public. He…',
+        caption: 'romance in the wild.',
+        answers: [
+          { label: 'holds your hand naturally', score: 0 },
+          { label: 'walks near you but not exactly with you', score: 2 },
+          { label: 'moves like he is your quiet bodyguard, no romance settings enabled', score: 3 },
+          { label: 'nudges your shoulder and smiles, shy edition', score: 1 }
+        ]
+      },
+      {
+        text: 'On your birthday, his energy is…',
+        caption: 'annual test of thoughtfulness.',
+        answers: [
+          { label: 'planned, sweet, and lowkey adorable', score: 0 },
+          { label: 'last-minute but still heartfelt', score: 1 },
+          { label: '“happy birthday bro” level wording', score: 2 },
+          { label: 'forgets until reminded by the universe', score: 3 }
+        ]
+      },
+      {
+        text: 'When you tease him and say “you don’t even like me.” He…',
+        caption: 'dangerous little joke.',
+        answers: [
+          { label: 'immediately denies it and gets soft', score: 0 },
+          { label: 'says “obviously I do” but like he is filing taxes', score: 2 },
+          { label: 'just stares and smirks like a villain', score: 3 },
+          { label: 'gets flustered and pokes you back', score: 1 }
+        ]
+      },
+      {
+        text: 'The overall boyfriend aura is…',
+        caption: 'final judgment, your honor.',
+        answers: [
+          { label: 'golden retriever in denial', score: 0 },
+          { label: 'soft inside but emotionally buffering', score: 1 },
+          { label: 'cool dude with suspiciously little urgency', score: 2 },
+          { label: 'CEO of acting unfazed at all times', score: 3 }
+        ]
+      }
+    ];
+
+    const results = [
+      {
+        max: 8,
+        title: 'Actually Obsessed With You 🥺',
+        badge: 'Level: ultra softie',
+        summary: 'This man is not nonchalant. He is emotionally present, attentive, and probably one “good morning pretty girl” away from being caught in 4K.',
+        flavor: ['He folds for you.', 'Very text-back coded.', 'Certified sweet behavior.']
+      },
+      {
+        max: 15,
+        title: 'Lowkey Caring But Emotionally Lagging 💭',
+        badge: 'Level: buffering boyfriend',
+        summary: 'He cares, but his emotional Wi-Fi is a little unstable. The heart is there, the delivery time is just... not premium.',
+        flavor: ['He means well.', 'Processing feelings slowly.', 'Hug him, then maybe explain things twice.']
+      },
+      {
+        max: 22,
+        title: 'Suspiciously Calm 🤨',
+        badge: 'Level: nonchalant suspect',
+        summary: 'Okayyy this one might really be a calm king with a mysterious response time. Not evil, just giving “seen at 8:04, replied at 11:52” energy.',
+        flavor: ['Girl, observe carefully.', 'Why is he this chill.', 'Mildly dramatic evidence found.']
+      },
+      {
+        max: Infinity,
+        title: 'Certified Nonchalant Specimen 👑',
+        badge: 'Level: icy deluxe edition',
+        summary: 'This man could witness emotional fireworks and still say “damn.” Very high nonchalant readings detected. Proceed with jokes, snacks, and realistic expectations.',
+        flavor: ['He is the final boss of calm.', 'No panic, only vibes.', 'That is kind of loud for a quiet man.']
+      }
+    ];
+
+    const starterForm = document.getElementById('starter-form');
+    const quizShell = document.getElementById('quizShell');
+    const resultPanel = document.getElementById('resultPanel');
+    const randomizeName = document.getElementById('randomizeName');
+    const sillyNames = ['Princess Investigator', 'Drama Angel', 'Texting FBI', 'Miss Pink Notebook', 'Soft Launch Detective', 'Baby Sherlock'];
+
+    let state = {
+      current: 0,
+      answers: Array(questions.length).fill(null),
+      name: '',
+      age: ''
+    };
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function setThemeButton() {
+      const root = document.documentElement;
+      const btn = document.querySelector('[data-theme-toggle]');
+      const current = root.getAttribute('data-theme');
+      btn.textContent = current === 'light' ? '🌙' : '☀️';
+      btn.setAttribute('aria-label', current === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+
+    document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      if (root.getAttribute('data-theme') === 'dark') {
+        root.style.setProperty('--color-bg', '#241826');
+        root.style.setProperty('--color-surface', '#322135');
+        root.style.setProperty('--color-surface-2', '#3b2740');
+        root.style.setProperty('--color-surface-offset', '#4a2c48');
+        root.style.setProperty('--color-border', '#965795');
+        root.style.setProperty('--color-divider', '#71466f');
+        root.style.setProperty('--color-text', '#fff0fb');
+        root.style.setProperty('--color-text-muted', '#e7c8e0');
+        root.style.setProperty('--color-text-faint', '#cc9cc4');
+      } else {
+        root.style.removeProperty('--color-bg');
+        root.style.removeProperty('--color-surface');
+        root.style.removeProperty('--color-surface-2');
+        root.style.removeProperty('--color-surface-offset');
+        root.style.removeProperty('--color-border');
+        root.style.removeProperty('--color-divider');
+        root.style.removeProperty('--color-text');
+        root.style.removeProperty('--color-text-muted');
+        root.style.removeProperty('--color-text-faint');
+      }
+      setThemeButton();
+    });
+    setThemeButton();
+
+    randomizeName.addEventListener('click', () => {
+      document.getElementById('userName').value = sillyNames[Math.floor(Math.random() * sillyNames.length)];
+    });
+
+    starterForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      state.name = document.getElementById('userName').value.trim() || 'Cutie';
+      state.age = document.getElementById('userAge').value.trim() || 'mysterious age';
+      quizShell.classList.add('active');
+      resultPanel.classList.remove('active');
+      renderQuestion();
+      quizShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function renderQuestion() {
+      const question = questions[state.current];
+      const selected = state.answers[state.current];
+      const progress = ((state.current) / questions.length) * 100;
+
+      quizShell.innerHTML = `
+        <div class="meter" aria-hidden="true">
+          <div class="meter-bar" style="width:${progress}%"></div>
+        </div>
+        <div class="quiz-meta fade-in">
+          <div><strong>${escapeHtml(state.name)}</strong> • age ${escapeHtml(state.age)}</div>
+          <div>Question ${state.current + 1} of ${questions.length}</div>
+        </div>
+        <div class="question-card fade-in">
+          <div class="question-badge">🎀 Pick the truest answer</div>
+          <h3 class="question-title">${escapeHtml(question.text)}</h3>
+          <p class="question-caption">${escapeHtml(question.caption)}</p>
+          <div class="answers">
+            ${question.answers.map((answer, index) => `
+              <button type="button" class="answer ${selected === index ? 'selected' : ''}" data-index="${index}">
+                <span class="bubble">${String.fromCharCode(65 + index)}</span>
+                <span>${escapeHtml(answer.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-secondary" ${state.current === 0 ? 'disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed;"' : ''} id="prevBtn">← Previous</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">${state.current === questions.length - 1 ? 'See my result ✨' : 'Next question →'}</button>
+          </div>
+        </div>
+      `;
+
+      quizShell.querySelectorAll('.answer').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answers[state.current] = Number(btn.dataset.index);
+          renderQuestion();
+        });
+      });
+
+      const prevBtn = document.getElementById('prevBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (state.current > 0) {
+          state.current -= 1;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.answers[state.current] === null) {
+          alert('Pick an answer first, cutie ♡');
+          return;
+        }
+        if (state.current === questions.length - 1) {
+          showResult();
+        } else {
+          state.current += 1;
+          renderQuestion();
+        }
+      });
+    }
+
+    function getResult(score) {
+      return results.find(result => score <= result.max);
+    }
+
+    function buildShareText(result, score) {
+      return `I got “${result.title}” on Nonchalant Or Not ✿ Score: ${score}/${questions.length * 3}. Verdict: ${result.summary}`;
+    }
+
+    function showResult() {
+      const total = state.answers.reduce((sum, answerIndex, questionIndex) => {
+        return sum + questions[questionIndex].answers[answerIndex].score;
+      }, 0);
+      const result = getResult(total);
+      const selectedShape = total >= 16 ? 'receipt' : 'card';
+      quizShell.classList.remove('active');
+      resultPanel.classList.add('active');
+
+      resultPanel.innerHTML = `
+        <div class="verdict-badge">${escapeHtml(result.badge)}</div>
+        <h3 class="result-headline">${escapeHtml(result.title)}</h3>
+        <p class="result-copy">${escapeHtml(result.summary)}</p>
+
+        <div class="result-stats">
+          <div class="stat-pill"><strong>${escapeHtml(state.name)}</strong><span>quiz cutie</span></div>
+          <div class="stat-pill"><strong>${total}/${questions.length * 3}</strong><span>nonchalant score</span></div>
+          <div class="stat-pill"><strong>${escapeHtml(state.age)}</strong><span>age entry</span></div>
+        </div>
+
+        <div class="meme-strip">
+          ${result.flavor.map(line => `<div class="meme">${escapeHtml(line)}</div>`).join('')}
+        </div>
+
+        <div class="hero-actions" style="margin-top:1.5rem;">
+          <button class="btn btn-primary" type="button" id="copyResult">Copy my result ✦</button>
+          <button class="btn btn-secondary" type="button" id="retakeQuiz">Retake quiz ♡</button>
+          <button class="btn btn-ghost" type="button" id="jumpDownload">Go to result image options</button>
+        </div>
+
+        <div class="download-panel" id="downloadPanel">
+          <strong style="display:block; font-size:1.2rem; margin-bottom:.35rem;">Choose your cute result image</strong>
+          <p class="small-note">Two options: receiptband style and cute card style. Both are extra decorated for screenshots and sharing.</p>
+          <div class="download-options">
+            <div class="download-card">
+              <strong>Receiptband image ✿</strong>
+              <canvas id="receiptCanvas" width="600" height="1300" aria-label="Receipt style result image preview"></canvas>
+              <button class="btn btn-primary" type="button" id="downloadReceipt">Download receipt image</button>
+            </div>
+            <div class="download-card">
+              <strong>Cute card image ♡</strong>
+              <canvas id="cardCanvas" width="900" height="900" aria-label="Cute card result image preview"></canvas>
+              <button class="btn btn-primary" type="button" id="downloadCard">Download cute card image</button>
+            </div>
+          </div>
+          <p class="small-note" style="margin-top: 1rem;">Suggested by your result right now: <strong>${selectedShape}</strong> style first, but both are available.</p>
+        </div>
+      `;
+
+      document.getElementById('retakeQuiz').addEventListener('click', () => {
+        state.current = 0;
+        state.answers = Array(questions.length).fill(null);
+        resultPanel.classList.remove('active');
+        quizShell.classList.add('active');
+        renderQuestion();
+      });
+
+      document.getElementById('copyResult').addEventListener('click', async () => {
+        const text = buildShareText(result, total);
+        try {
+          await navigator.clipboard.writeText(text);
+          alert('Copied to clipboard ♡');
+        } catch {
+          alert(text);
+        }
+      });
+
+      document.getElementById('jumpDownload').addEventListener('click', () => {
+        document.getElementById('downloadPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      try {
+        drawReceiptCanvas('receiptCanvas', result, total);
+        drawCardCanvas('cardCanvas', result, total);
+      } catch (error) {
+        console.error('Result image render failed', error);
+        const receipt = document.getElementById('receiptCanvas');
+        const card = document.getElementById('cardCanvas');
+        if (receipt) drawCanvasFallback(receipt, 'Receipt preview unavailable');
+        if (card) drawCanvasFallback(card, 'Card preview unavailable');
+      }
+
+      document.getElementById('downloadReceipt').addEventListener('click', () => downloadCanvas('receiptCanvas', 'nonchalant-or-not-receipt.jpg'));
+      document.getElementById('downloadCard').addEventListener('click', () => downloadCanvas('cardCanvas', 'nonchalant-or-not-cute-card.jpg'));
+
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function drawBackgroundSparkles(ctx, width, height) {
+      const sparkles = [
+        [50, 90], [width - 70, 120], [90, height - 110], [width - 120, height - 140], [width / 2, 60], [width / 2 + 120, height / 2]
+      ];
+      sparkles.forEach(([x, y], i) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(i);
+        ctx.fillStyle = i % 2 === 0 ? '#ff85c3' : '#9d7bff';
+        ctx.beginPath();
+        for (let p = 0; p < 8; p++) {
+          const angle = Math.PI / 4 * p;
+          const radius = p % 2 === 0 ? 14 : 6;
+          const px = Math.cos(angle) * radius;
+          const py = Math.sin(angle) * radius;
+          p === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawStickerText(ctx, text, x, y, w, h, bg, color) {
+      ctx.save();
+      roundRect(ctx, x, y, w, h, 22, true, false, bg);
+      ctx.fillStyle = color;
+      ctx.font = 'bold 26px Fredoka';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, x + w / 2, y + h / 2 + 8);
+      ctx.restore();
+    }
+
+        // ===== Canvas helpers (simple + stable) =====
+
+    function drawReceiptCanvas(id, result, total) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#fff9fe");
+      bg.addColorStop(1, "#ffeef8");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Main receipt
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(40, 30, w - 80, h - 60);
+      ctx.strokeStyle = "#efb6d7";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(40, 30, w - 80, h - 60);
+
+      // Title
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5c2751";
+      ctx.font = "bold 44px Fredoka";
+      ctx.fillText("NONCHALANT OR NOT", w / 2, 120);
+      ctx.font = "22px Quicksand";
+      ctx.fillStyle = "#8c5f83";
+      ctx.fillText("for fun only • soft glam receipt", w / 2, 155);
+
+      // Info box
+      ctx.fillStyle = "#fbf2f8";
+      ctx.strokeStyle = "#e8c8db";
+      roundRect(ctx, 80, 190, w - 160, 150, 24, true, true);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#8c5f83";
+      ctx.font = "bold 22px Quicksand";
+      const labelX = 100;
+      const valueX = w - 100;
+      ctx.fillText("Name", labelX, 230);
+      ctx.fillText("Age", labelX, 270);
+      ctx.fillText("Score", labelX, 310);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#5c2751";
+      fitSingleLineText(
+        ctx,
+        state.name,
+        valueX,
+        230,
+        260,
+        22,
+        16,
+        "Quicksand",
+        "#5c2751",
+        "right"
+      );
+      fitSingleLineText(
+        ctx,
+        String(state.age),
+        valueX,
+        270,
+        260,
+        22,
+        16,
+        "Quicksand",
+        "#5c2751",
+        "right"
+      );
+      fitSingleLineText(
+        ctx,
+        total + "/" + (questions.length * 3),
+        valueX,
+        310,
+        260,
+        22,
+        16,
+        "Quicksand",
+        "#5c2751",
+        "right"
+      );
+
+      // Verdict title box
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#5c2751";
+      ctx.font = "bold 30px Fredoka";
+      ctx.fillText("VERDICT", 80, 370);
+      ctx.strokeStyle = "#efd5e6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(80, 380);
+      ctx.lineTo(w - 80, 380);
+      ctx.stroke();
+
+      roundRect(ctx, 80, 400, w - 160, 110, 24, true, false, "#fff6fb");
+      ctx.strokeStyle = "#f0d8e8";
+      roundRect(ctx, 80, 400, w - 160, 110, 24, false, true);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ff62b0";
+      fitWrappedTextInBoxSimple(
+        ctx,
+        result.title,
+        w / 2,
+        455,
+        w - 200,
+        40,
+        26,
+        "bold",
+        "Fredoka"
+      );
+
+      // Summary box
+      roundRect(ctx, 80, 530, w - 160, 160, 24, true, false, "#fff9fc");
+      ctx.strokeStyle = "#f0d8e8";
+      roundRect(ctx, 80, 530, w - 160, 160, 24, false, true);
+
+      ctx.fillStyle = "#6f4b69";
+      ctx.textAlign = "center";
+      fitWrappedTextInBoxSimple(
+        ctx,
+        result.summary,
+        w / 2,
+        595,
+        w - 200,
+        30,
+        20,
+        "",
+        "Quicksand"
+      );
+
+      // Flavor notes
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#5c2751";
+      ctx.font = "bold 26px Fredoka";
+      ctx.fillText("Top energy notes", 80, 720);
+
+      roundRect(ctx, 80, 740, w - 160, 150, 22, true, false, "#fffdfd");
+      ctx.strokeStyle = "#f0d8e8";
+      roundRect(ctx, 80, 740, w - 160, 150, 22, false, true);
+
+      ctx.font = "22px Quicksand";
+      ctx.fillStyle = "#7a546f";
+      result.flavor.forEach((line, i) => {
+        ctx.fillText("• " + line, 100, 780 + i * 34);
+      });
+
+      // Footer
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ff62b0";
+      ctx.font = "bold 22px Fredoka";
+      ctx.fillText("screenshot approved ♡", w / 2, 920);
+      ctx.font = "18px Quicksand";
+      ctx.fillStyle = "#8c5f83";
+      ctx.fillText(
+        "This result is for fun only and not real relationship advice.",
+        w / 2,
+        948
+      );
+    }
+
+    function drawCardCanvas(id, result, total) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#fff6fc");
+      bg.addColorStop(0.6, "#fff1fb");
+      bg.addColorStop(1, "#eef9ff");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Main card
+      roundRect(ctx, 70, 70, w - 140, h - 140, 40, true, false, "rgba(255,255,255,0.95)");
+      ctx.strokeStyle = "#efb6d7";
+      ctx.lineWidth = 4;
+      roundRect(ctx, 70, 70, w - 140, h - 140, 40, false, true);
+
+      // Title
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5c2751";
+      ctx.font = "bold 50px Fredoka";
+      ctx.fillText("NONCHALANT OR NOT", w / 2, 190);
+      ctx.font = "26px Quicksand";
+      ctx.fillStyle = "#8c5f83";
+      ctx.fillText(
+        "cute result card for screenshots and soft glam ♡",
+        w / 2,
+        230
+      );
+
+      // Verdict box
+      roundRect(ctx, 120, 260, w - 240, 200, 34, true, false, "#fff9fc");
+      ctx.strokeStyle = "#f0d8e8";
+      roundRect(ctx, 120, 260, w - 240, 200, 34, false, true);
+
+      ctx.fillStyle = "#ff62b0";
+      ctx.textAlign = "center";
+      fitWrappedTextInBoxSimple(
+        ctx,
+        result.title,
+        w / 2,
+        320,
+        w - 260,
+        44,
+        26,
+        "bold",
+        "Fredoka"
+      );
+
+      // Summary box
+      roundRect(ctx, 120, 480, w - 240, 200, 34, true, false, "#fffdfd");
+      ctx.strokeStyle = "#f0d8e8";
+      roundRect(ctx, 120, 480, w - 240, 200, 34, false, true);
+
+      ctx.fillStyle = "#6f4b69";
+      fitWrappedTextInBoxSimple(
+        ctx,
+        result.summary,
+        w / 2,
+        550,
+        w - 260,
+        30,
+        20,
+        "",
+        "Quicksand"
+      );
+
+      // Name + score
+      roundRect(ctx, 170, 700, w - 340, 70, 28, true, false, "#fff1f8");
+      const label = `${state.name} • score ${total}/${questions.length * 3}`;
+      fitSingleLineText(
+        ctx,
+        label,
+        w / 2,
+        745,
+        w - 380,
+        28,
+        18,
+        "Quicksand",
+        "#5c2751",
+        "center"
+      );
+
+      // Footer line
+      ctx.font = "bold 22px Fredoka";
+      ctx.fillStyle = "#8c5f83";
+      ctx.fillText(
+        "for fun only • not relationship advice • made for elegant cute chaos",
+        w / 2,
+        820
+      );
+    }
+
+    // helper: rounded rect
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke, fillStyle) {
+      if (fillStyle) ctx.fillStyle = fillStyle;
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    // helper: wrap simple inside box, vertically roughly centered
+    function fitWrappedTextInBoxSimple(
+      ctx,
+      text,
+      centerX,
+      centerY,
+      maxWidth,
+      lineHeight,
+      fontSize,
+      weight,
+      fontName
+    ) {
+      const font = `${weight ? weight + " " : ""}${fontSize}px ${fontName}`;
+      ctx.font = font;
+      const lines = getWrappedLines(ctx, text, maxWidth);
+      const totalHeight = lines.length * lineHeight;
+      let startY = centerY - totalHeight / 2 + fontSize;
+
+      lines.forEach((line) => {
+        ctx.fillText(line, centerX, startY);
+        startY += lineHeight;
+      });
+    }
+
+    function fitSingleLineText(
+      ctx,
+      text,
+      x,
+      y,
+      maxWidth,
+      startSize,
+      minSize,
+      fontName,
+      color,
+      align = "left"
+    ) {
+      let size = startSize;
+      while (size >= minSize) {
+        ctx.font = `bold ${size}px ${fontName}`;
+        if (ctx.measureText(text).width <= maxWidth) {
+          ctx.fillStyle = color;
+          ctx.textAlign = align;
+          ctx.fillText(text, x, y);
+          return;
+        }
+        size -= 1;
+      }
+      ctx.font = `bold ${minSize}px ${fontName}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.fillText(text, x, y);
+    }
+
+    function getWrappedLines(ctx, text, maxWidth) {
+      const words = text.split(" ");
+      const lines = [];
+      let line = "";
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lines.push(line.trim());
+          line = words[i] + " ";
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      return lines;
+    }
+
+    function downloadCanvas(id, fileName) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      try {
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (error) {
+        console.error("Download failed", error);
+        alert(
+          "The image could not be downloaded yet. Please reload the page and try again."
+        );
+      }
+    }
+  </script>
+</body>
+</html>
